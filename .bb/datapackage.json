@@ -1,0 +1,38 @@
+{
+  "@context": "http://www.w3.org/ns/csvw",
+  "tables": [{
+    "url": "brick/data.parquet",
+    "tableSchema": {
+      "columns": [
+        {
+          "name": "num",
+          "titles": "Index",
+          "dc:description": "Row index from original file",
+          "datatype": "integer"
+        },
+        {
+          "name": "name",
+          "titles": "Compound Name",
+          "dc:description": "Name of the compound",
+          "datatype": "string"
+        },
+        {
+          "name": "p_np",
+          "titles": "Penetration Label",
+          "dc:description": "Binary label indicating blood-brain barrier penetration (1 = penetrates, 0 = does not penetrate)",
+          "datatype": "integer"
+        },
+        {
+          "name": "smiles",
+          "titles": "SMILES",
+          "dc:description": "Simplified Molecular Input Line Entry System representation of the molecule",
+          "datatype": "string",
+          "propertyUrl": "http://semanticscience.org/resource/CHEMINF_000018"
+        }
+      ],
+      "primaryKey": "num",
+      "aboutUrl": "http://biobricks.ai/bbbp-moleculenet/row/{num}"
+    }
+  }],
+  "dc:conformsTo": "http://www.w3.org/ns/csvw"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "http://www.w3.org/ns/csvw",
+    {
+      "schema": "https://schema.org/",
+      "dcat": "http://www.w3.org/ns/dcat#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "prov": "http://www.w3.org/ns/prov#"
+    }
+  ],
+  "@type": "schema:Dataset",
+  "schema:name": "bbbp-moleculenet",
+  "schema:description": "The Blood-Brain Barrier Penetration (BBBP) dataset contains binary labels for over 2,000 compounds regarding their permeability properties across the blood-brain barrier. The dataset is derived from a study on the modeling of blood-brain barrier permeation. It includes SMILES strings for chemical structure representation and binary labels (0 or 1) indicating penetration. This dataset is part of MoleculeNet and is widely used for benchmarking molecular machine learning models for ADME (Absorption, Distribution, Metabolism, and Excretion) prediction.",
+  "schema:keywords": ["pharmacology", "blood-brain barrier", "drug discovery", "ADME", "small molecules", "chemistry"],
+  "dcterms:license": "http://opensource.org/licenses/MIT",
+  "schema:dateCreated": "2026-01-29",
+  "schema:version": "1.0.0",
+  "schema:creator": {"@type": "schema:Organization", "schema:name": "BioBricks.ai"},
+  "dcat:distribution": [{
+    "@type": "dcat:Distribution",
+    "dcat:downloadURL": "brick/data.parquet",
+    "dcat:mediaType": "application/x-parquet"
+  }]
+}
