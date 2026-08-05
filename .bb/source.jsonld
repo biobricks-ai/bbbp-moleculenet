@@ -1,0 +1,52 @@
+{
+  "@context": "../../context/source.context.jsonld",
+  "@type": "dcat:Dataset",
+  "@id": "https://biobricks.ai/bricks/bbbp-moleculenet",
+  "dcterms:title": "BBBP \u2014 Blood-Brain Barrier Penetration dataset (MoleculeNet)",
+  "dcterms:description": "A BioBricks packaging of the Blood-Brain Barrier Penetration (BBBP) dataset from MoleculeNet / DeepChem: over 2,000 compounds with binary permeability labels and SMILES strings, widely used to benchmark ADME/CNS molecular machine-learning models. The brick downloads BBBP.csv from the DeepChem public data bucket (deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv). The underlying data derives from Martins et al. (2012).",
+  "dcterms:license": "https://opensource.org/licenses/MIT",
+  "biobricks:licenseName": "MIT License",
+  "biobricks:licenseClass": "open",
+  "biobricks:merckCommercialUse": "permitted",
+  "biobricks:licenseEvidence": [
+    {
+      "source": "stages/01_download.py",
+      "quote": "url = \"https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv\"",
+      "confidence": "high"
+    },
+    {
+      "source": "https://github.com/deepchem/moleculenet/blob/master/LICENSE",
+      "quote": "MIT License. Copyright (c) 2020 deepchem",
+      "confidence": "high"
+    },
+    {
+      "source": ".bb/provenance.jsonld",
+      "quote": "\"schema:name\": \"BBBP Dataset (MoleculeNet)\", \"dcterms:publisher\": \"MoleculeNet\", \"dcterms:license\": \"http://opensource.org/licenses/MIT\"",
+      "confidence": "medium"
+    }
+  ],
+  "biobricks:reviewed": false,
+  "biobricks:reviewNotes": "Determined by BioBricks licensing-provenance annotation agent. No .bb/source.jsonld existed; .bb/brick.jsonld and provenance.jsonld assert MIT and name MoleculeNet/DeepChem. stages/01_download.py fetches BBBP.csv from the DeepChem public S3 bucket that distributes the MoleculeNet benchmarks (same upstream file as the sibling brick 'bbbp-dataset'). The MoleculeNet repository (github.com/deepchem/moleculenet) carries an MIT LICENSE (Copyright 2020 deepchem). MIT is permissive => licenseClass=open, merckCommercialUse=permitted. HUMAN REVIEW: the S3 CSV has no embedded license; the MIT determination rests on the MoleculeNet/DeepChem repository license governing the benchmark collection.",
+  "dcterms:creator": "Ines Filipa Martins; et al.",
+  "dcterms:publisher": "DeepChem / MoleculeNet",
+  "dcterms:bibliographicCitation": "Martins, I. F., et al. (2012). A Bayesian approach to in silico blood-brain barrier penetration modeling. Journal of Chemical Information and Modeling, 52(6), 1686-1697.",
+  "prov:wasDerivedFrom": [
+    {
+      "@type": "dcat:Dataset",
+      "@id": "https://moleculenet.org/datasets-1",
+      "dcterms:title": "BBBP Dataset (MoleculeNet)",
+      "dcterms:license": "https://opensource.org/licenses/MIT",
+      "dcat:downloadURL": "https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/BBBP.csv",
+      "dcat:landingPage": "https://moleculenet.org/datasets-1",
+      "dcterms:publisher": "DeepChem / MoleculeNet"
+    }
+  ],
+  "prov:wasGeneratedBy": {
+    "@type": "prov:Activity",
+    "prov:wasAssociatedWith": "BioBricks licensing-provenance annotation agent",
+    "prov:endedAtTime": {
+      "@type": "xsd:dateTime",
+      "@value": "2026-08-05T00:00:00Z"
+    }
+  }
+}
